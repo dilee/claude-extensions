@@ -54,6 +54,7 @@ If Claude reports your platform + owner + repo, you're done. Full walkthrough in
 | [`coderabbit-tools`](./plugins/coderabbit-tools/README.md) | 0.1.1 | Skills + agent — CodeRabbit AI review (`/coderabbit-review`) and review→fix loop (`/coderabbit-fix`) | Install `coderabbit` CLI + `coderabbit auth login` |
 | [`dev-workflow`](./plugins/dev-workflow/README.md) | 0.5.0 | Skills + agent — branch naming, ticket-driven branches, ticket capture, pre-PR docs-sync, and a `/pre-pr` review → fix → PR pass | None beyond `/plugin install` |
 | [`git-platform`](./plugins/git-platform/README.md) | 0.2.0 | MCP server — unified PR operations across GitHub / GitLab / Bitbucket | `npm install` + auth per platform |
+| [`ticket-runner`](./plugins/ticket-runner/README.md) | 0.1.0 | Skills + workflows: take tracker tickets to reviewed PRs, one ticket (`/ticket-runner:ticket`) or a batch in parallel lanes (`/ticket-runner:wave`) | Needs the Workflow tool, a tracker tool and a git host tool. Optional: Codex, CodeRabbit |
 
 ## Getting started
 
@@ -143,6 +144,19 @@ Example prompts Claude maps to these tools:
 
 Full docs (install, auth, self-hosted, troubleshooting): [`plugins/git-platform/README.md`](./plugins/git-platform/README.md).
 
+### `ticket-runner`
+
+User-invoked only. A run scans the code, asks its questions once, then starts agents in isolated worktrees. Each change and each fix gets a review, a strict comment pass runs before the first push, and each ticket gets one PR per repo.
+
+| Slash command | What it does |
+|---|---|
+| `/ticket-runner:ticket <KEY>` | One ticket to a reviewed PR that is ready to merge. |
+| `/ticket-runner:wave [<KEY> ...]` | A batch of tickets to reviewed PRs in parallel lanes, then the merge of the PRs that you approve. |
+
+Pushes, PRs and tracker writes need one confirmation before the run starts. A merge needs a separate yes. The plugin reads extra fields (build, lint and setup commands, statuses, repos, reviewer) from the same project-parameters block.
+
+Full docs: [`plugins/ticket-runner/README.md`](./plugins/ticket-runner/README.md).
+
 ## Project-parameters contract
 
 `dev-workflow` adapts to each project by reading its `CLAUDE.md` (or `AGENTS.md`). Drop this block into yours:
@@ -200,19 +214,27 @@ claude-extensions/
     │   │   ├── ticket-start/SKILL.md
     │   │   └── ticket-start-worktree/SKILL.md
     │   └── agents/docs-sync.md
-    └── git-platform/
+    ├── git-platform/
+    │   ├── .claude-plugin/plugin.json
+    │   ├── .mcp.json
+    │   ├── README.md
+    │   ├── bin/setup.sh           # one-time dependency installer
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   └── src/                   # TypeScript MCP server
+    │       ├── index.ts
+    │       ├── platform.ts
+    │       ├── types.ts
+    │       ├── adapters/{base,github,gitlab,bitbucket}.ts
+    │       └── utils/{auth,exec}.ts
+    └── ticket-runner/
         ├── .claude-plugin/plugin.json
-        ├── .mcp.json
         ├── README.md
-        ├── bin/setup.sh           # one-time dependency installer
-        ├── package.json
-        ├── tsconfig.json
-        └── src/                   # TypeScript MCP server
-            ├── index.ts
-            ├── platform.ts
-            ├── types.ts
-            ├── adapters/{base,github,gitlab,bitbucket}.ts
-            └── utils/{auth,exec}.ts
+        ├── references/            # settings, agent rules, comment pass
+        ├── skills/
+        │   ├── ticket/{SKILL.md,plan-template.md}
+        │   └── wave/{SKILL.md,plan-template.md}
+        └── workflows/{queue,scan}.js
 ```
 
 ## Contributing

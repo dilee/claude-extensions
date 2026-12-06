@@ -1,0 +1,11 @@
+{
+  "name": "ticket-runner",
+  "description": "Take tracker tickets to reviewed pull requests with a multi-agent workflow. /ticket-runner:ticket runs one ticket, /ticket-runner:wave runs a batch in parallel lanes. Each run scans the code, asks the user its questions once, implements in isolated worktrees, reviews every change and every fix, removes needless comments, then opens one PR per ticket and repo. User-invoked only. Reads per-project settings from the project's CLAUDE.md or AGENTS.md.",
+  "author": {
+    "name": "dilee"
+  },
+  "homepage": "https://github.com/dilee/claude-extensions",
+  "repository": "https://github.com/dilee/claude-extensions",
+  "license": "MIT",
+  "keywords": ["workflow", "tickets", "pull-requests", "multi-agent", "code-review", "worktree", "codex", "automation"]
+}

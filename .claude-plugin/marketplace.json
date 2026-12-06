@@ -30,6 +30,14 @@
       "version": "0.2.0",
       "keywords": ["mcp", "github", "gitlab", "bitbucket", "pull-requests", "merge-requests", "git"],
       "license": "MIT"
+    },
+    {
+      "name": "ticket-runner",
+      "source": "./plugins/ticket-runner",
+      "description": "Take tracker tickets to reviewed pull requests with a multi-agent workflow. /ticket-runner:ticket runs one ticket and /ticket-runner:wave runs a batch in parallel lanes: scan, one question batch, implement in worktrees, review every change and every fix, strict comment pass, one PR per ticket and repo, one merge question. User-invoked only.",
+      "version": "0.1.0",
+      "keywords": ["workflow", "tickets", "pull-requests", "multi-agent", "code-review", "worktree", "codex", "automation"],
+      "license": "MIT"
     }
   ]
 }

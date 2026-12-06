@@ -45,19 +45,37 @@ claude-extensions/
     │   │       └── SKILL.md
     │   └── agents/
     │       └── docs-sync.md
-    └── git-platform/
+    ├── git-platform/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   ├── .mcp.json
+    │   ├── README.md
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   └── src/           # TypeScript MCP server source
+    │       ├── index.ts
+    │       ├── platform.ts
+    │       ├── types.ts
+    │       ├── adapters/
+    │       └── utils/
+    └── ticket-runner/
         ├── .claude-plugin/
         │   └── plugin.json
-        ├── .mcp.json
         ├── README.md
-        ├── package.json
-        ├── tsconfig.json
-        └── src/           # TypeScript MCP server source
-            ├── index.ts
-            ├── platform.ts
-            ├── types.ts
-            ├── adapters/
-            └── utils/
+        ├── references/
+        │   ├── agent-rules.md
+        │   ├── comment-pass.md
+        │   └── settings.md
+        ├── skills/
+        │   ├── ticket/
+        │   │   ├── SKILL.md
+        │   │   └── plan-template.md
+        │   └── wave/
+        │       ├── SKILL.md
+        │       └── plan-template.md
+        └── workflows/     # Workflow tool scripts that the skills start
+            ├── queue.js
+            └── scan.js
 ```
 
 Component directories (`skills/`, `agents/`) live at each plugin's root, never inside `.claude-plugin/`. For MCP-server plugins, `.mcp.json` lives at the plugin root and `src/` holds the server implementation. Only `plugin.json` goes in `.claude-plugin/`.
